@@ -803,28 +803,5 @@ If a repository already exists, use its existing remote rather than adding anoth
 
 **Repository link for submission:** `https://github.com/YOUR_USERNAME/YOUR_REPOSITORY` (replace with your actual link).
 
-### Part B Submission Checklist
 
-- [ ] Complete Express REST API source uploaded to GitHub (5 points).
-- [ ] README.md includes overview, technologies and structure (5 points).
-- [ ] Installation, dependencies, environment and setup documented (5 points).
-- [ ] All endpoints, HTTP methods, authentication and sample requests/responses documented (10 points).
-- [ ] Credentials excluded and actual GitHub link submitted (5 points).
 
-## Known Issues
-
-The supplied `middleware/auth.js` imports `getAuth` from `firebaseConfig.js`, but that module exports `auth`, not `getAuth`. This causes token verification to fail even for valid tokens. Recommended correction in `middleware/auth.js`:
-
-```js
-const { auth } = require("../configuration/firebaseConfig");
-```
-
-Replace `await getAuth().verifyIdToken(token)` with:
-
-```js
-const decodedToken = await auth.verifyIdToken(token);
-```
-
-The supplied server also uses the label “Castillo Movies API” in its status response and console log. Rename those strings to “Bonilla Movies API” if desired; the examples above preserve the current source behavior.
-
-This documentation is based on static inspection of the uploaded project. The source code has not been modified, live Firebase requests have not been executed, and no GitHub repository has been created or verified.
